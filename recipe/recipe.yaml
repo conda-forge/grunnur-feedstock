@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: grunnur
+  version: "0.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/grunnur/grunnur-${{ version }}.tar.gz
+  sha256: 2736168585c8935018630efc7ea3cf0f15b2beab698e24c1bfdfb4990c02f446
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pdm-pep517
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=2
+    - mako >=1
+
+tests:
+  - python:
+      imports:
+        - grunnur
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Uniform API for PyOpenCL and PyCUDA.
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/fjarri/grunnur
+
+extra:
+  recipe-maintainers:
+    - rxm7706
